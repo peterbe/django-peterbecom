@@ -68,7 +68,7 @@ dependencies = [
     "psycopg[binary,pool]>=3.3.4",
     "crawlerdetect==0.4.2",
     "anthropic==2.8.0",
-    "openai==3.49.0",
+    "openai==3.60.0",
     "zstandard>=0.25.0",
 ]
 
