@@ -58,7 +58,7 @@ dependencies = [
     "requests==2.34.2",
     "rollbar==1.5.0",
     "ruff==0.17.4",
-    "sorl-thumbnail==13.4.0",
+    "sorl-thumbnail==13.5.0",
     "sql-metadata==3.0.1",
     "tomli==2.5.0",
     "xmltodict==1.0.4",
