@@ -37,6 +37,18 @@ def test_image_proxy_errors(client):
     assert response.status_code == 400
     assert "Invalid file extension" in response.content.decode("utf-8")
 
+    response = client.get(
+        url, {"url": "https://startbutnotwholechoive.com/content/test.png"}
+    )
+    assert response.status_code == 400
+    assert "Invalid netloc" in response.content.decode("utf-8")
+
+    response = client.get(
+        url, {"url": "https://choive.com/content/../../something/else.png"}
+    )
+    assert response.status_code == 400
+    assert "Invalid path prefix" in response.content.decode("utf-8")
+
 
 def test_image_proxy_happy_path(client, requestsmock):
     with open("peterbecom/chiveproxy/tests/test_image.jpg", "rb") as f:
