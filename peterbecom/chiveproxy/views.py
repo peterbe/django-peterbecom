@@ -1,7 +1,8 @@
+import posixpath
 import shutil
 import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 import requests
 from django import forms, http
@@ -285,10 +286,12 @@ class ImageProxyForm(forms.Form):
         if parsed.scheme != "https":
             raise forms.ValidationError("Invalid URL (not https)")
 
-        if settings.CHIVEPROXY_NETLOC not in parsed.netloc:
+        if settings.CHIVEPROXY_NETLOC != parsed.netloc:
             raise forms.ValidationError("Invalid netloc")
 
-        if not parsed.path.startswith(settings.CHIVEPROXY_PATH_PREFIX):
+        # Decode first so encoded dot segments (%2e%2e) can't dodge normpath.
+        path_prefix = posixpath.normpath(unquote(parsed.path))
+        if not path_prefix.startswith(settings.CHIVEPROXY_PATH_PREFIX):
             raise forms.ValidationError("Invalid path prefix")
 
         path_lowered = parsed.path.lower()
