@@ -20,20 +20,12 @@ def clean_stale_llm_calls():
     if stale_count:
         in_progress.delete()
 
-    very_old = timezone.now() - timedelta(days=365)
+    very_old = timezone.now() - timedelta(days=100)
     old_calls = LLMCall.objects.filter(created__lt=very_old)
     old_count = old_calls.count()
     print(f"LLMCalls cleanup: Found {old_count} very old LLM calls")
     if old_count:
         old_calls.delete()
-
-
-@periodic_task(crontab(minute="58"))
-def delete_old_llm_calls():
-    DAYS = 100
-    qs = LLMCall.objects.filter(created__lt=timezone.now() - timedelta(days=DAYS))
-    print("LLM CALLS", qs.count(), "ARE OLDER THAN", DAYS, "DAYS")
-    qs.delete()
 
 
 @task()
