@@ -267,6 +267,7 @@ def api_card(request, pk):
     return JsonResponse(
         {
             "id": card.id,
+            "img": card.data["img"],
             "text": card.text,
             "date": card.created,
             "pictures": pictures,
