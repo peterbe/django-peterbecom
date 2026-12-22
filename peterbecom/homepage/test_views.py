@@ -50,3 +50,22 @@ def test_catchall(client):
     response = client.get(url)
     assert response.status_code == 404
     assert not CatchallURL.objects.filter(path="crap.php").exists()
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/.env",
+        "/.env.prod",
+        "/.git/config",
+        "/phpinfo",
+        "/phpinfo/whatever",
+        "/wp-json",
+        "/wordpress/",
+        "/wp-content/uploads/",
+    ],
+)
+def test_junk(client, path):
+    response = client.get(path)
+    assert response.status_code == 404
+    assert response.content.decode() == "Junk not found"

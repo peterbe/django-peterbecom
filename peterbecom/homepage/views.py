@@ -185,7 +185,20 @@ def sitemap(request):
     return http.HttpResponse(xml_output, content_type="text/xml")
 
 
+JUNK_REGEX = re.compile(
+    r"^(\.(env|git|aws)\b)|"
+    r"^phpinfo\b|"
+    r"^wp-json\b|"
+    r"^wordpress\b|"
+    r"^wp-content/uploads\b"
+)
+
+
 def catchall(request, path):
+    if JUNK_REGEX.match(path):
+        print(f"JUNK MATCH: {path!r}")
+        return http.HttpResponse("Junk not found", status=404)
+
     if path.startswith("static/"):
         # This only really happens when there's no Nginx at play.
         # For example, when the mincss post process thing runs, it's
