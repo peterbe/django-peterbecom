@@ -399,7 +399,7 @@ USE_ES_SYNONYM_FILE_NAME = config("USE_ES_SYNONYM_FILE_NAME", default=True, cast
 # worry about. And it just fills up the database unnecessarily.
 # This defines, how many days ago something in CatchallURLs is considered
 # too old and can be deleted.
-MIN_RARELY_SEEN_CATCHALL_DAYS = 30
+MIN_RARELY_SEEN_CATCHALL_DAYS = 60
 
 HYLITE_DIRECTORY = None
 HYLITE_COMMAND = "bunx hylite"
