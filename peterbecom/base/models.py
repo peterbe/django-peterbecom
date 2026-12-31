@@ -185,6 +185,7 @@ class AnalyticsEvent(models.Model):
         "pageview",
         "logo",
         "chiveproxy-pageview",
+        "chiveproxy-search",
     }
 
     type = models.CharField(max_length=100)
