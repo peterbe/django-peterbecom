@@ -54,9 +54,7 @@ def api_cards(request):
 
     search = request.GET.get("search")
     if search:
-        qs = qs.filter(
-            text__search=search,
-        ).annotate(
+        qs = qs.filter(text__search=search, data__has_key="img").annotate(
             text_headline=SearchHeadline(
                 "text",
                 search,
