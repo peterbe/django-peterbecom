@@ -71,7 +71,7 @@ wheels = [
 
 [[package]]
 name = "anthropic"
-version = "2.23.0"
+version = "2.25.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -84,9 +84,9 @@ dependencies = [
     { name = "truststore", marker = "sys_platform == 'darwin' or sys_platform == 'win32'" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/75/79/886272fc4da24d48df64ffd6129f7ccddc8cfdfc764c297dd39def47621e/anthropic-2.23.0.tar.gz", hash = "sha256:20ef5763f40b12ac1410716ae5f834c0db7c9b56bbc3308261943cdd7badbac4", size = 2468139, upload-time = "2026-12-18T18:44:00.447Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/31/94/a4b57d2f5cf40b4c63b06320da3e382cd7c663b1ebcbdc572916ee46b5cb/anthropic-2.25.0.tar.gz", hash = "sha256:9e0c638dd9a94676220197762e23d85757c2e176e58100b8a3d46d1e99dcd6b5", size = 2526677, upload-time = "2026-12-22T18:34:01.62Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ae/f2/3bf0585becb2fffe1f425383ef8165bd4d5d34d40f67f1c8f6f8e151f8d8/anthropic-2.23.0-py3-none-any.whl", hash = "sha256:1a3dd47a77667a093bf5011a004ec481710389c69e9e34f2cdf5d57a2263dcb8", size = 3218948, upload-time = "2026-12-18T18:43:58.313Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/8a/7ac63290666f8aaa5899d4dee6e89cf8d75076160d3c593a8af5c31b89f7/anthropic-2.25.0-py3-none-any.whl", hash = "sha256:59470fb899e8312fccb0b63314d97787f8b5ac2b2298cf4c8c21afd29a010f2e", size = 3326000, upload-time = "2026-12-22T18:33:59.467Z" },
 ]
 
 [[package]]
@@ -480,7 +480,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "anthropic", specifier = "==2.23.0" },
+    { name = "anthropic", specifier = "==2.25.0" },
     { name = "backoff", specifier = "==2.2.1" },
     { name = "bleach", specifier = "==6.4.0" },
     { name = "brotli", specifier = "==1.2.1" },
@@ -496,12 +496,12 @@ requires-dist = [
     { name = "ftfy", specifier = "==6.3.1" },
     { name = "geoip2", specifier = "==5.4.0" },
     { name = "gunicorn", specifier = "==25.3.0" },
-    { name = "huey", specifier = "==3.5.5" },
+    { name = "huey", specifier = "==3.6.0" },
     { name = "ipaddress", specifier = "==1.0.23" },
     { name = "jsonschema", specifier = "==4.26.0" },
     { name = "keycdn", specifier = "==0.4.3" },
     { name = "lxml", specifier = "==6.2.1" },
-    { name = "markdown", specifier = "==3.11.4" },
+    { name = "markdown", specifier = "==3.11.5" },
     { name = "mock", specifier = "==5.2.0" },
     { name = "mozilla-django-oidc", specifier = "==5.0.2" },
     { name = "nltk", specifier = "==3.10.4" },
@@ -524,7 +524,7 @@ requires-dist = [
     { name = "requests-mock", specifier = "==1.12.1" },
     { name = "rollbar", specifier = "==1.5.0" },
     { name = "ruff", specifier = "==0.17.8" },
-    { name = "sorl-thumbnail", specifier = "==13.5.0" },
+    { name = "sorl-thumbnail", specifier = "==13.5.1" },
     { name = "sql-metadata", specifier = "==3.0.1" },
     { name = "tomli", specifier = "==2.5.0" },
     { name = "xmltodict", specifier = "==1.0.4" },
@@ -716,11 +716,11 @@ wheels = [
 
 [[package]]
 name = "huey"
-version = "3.5.5"
+version = "3.6.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/cc/75/51da4e5388f27a5a32f5a81059a8a3f607c4bc1af82bb506294ef8f7a474/huey-3.5.5.tar.gz", hash = "sha256:27ad6ea17379603f3f6e97e71771f94ffbf74484dd5b73b9472c9f2bab8d884e", size = 624444, upload-time = "2026-12-11T03:58:28.709Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/df/e44b66b8fd953fddd5e88d10012f6623d9fade672ed9b887a3d39bcd6bf4/huey-3.6.0.tar.gz", hash = "sha256:31b73f4df43d647cced5a6e566240b01e9d76361064f51523730af92a4c4a171", size = 629474, upload-time = "2026-12-29T01:41:28.993Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8a/64/98a3d8a26dc6625b081798d39beea47f72763855536bfc90626a040cd1ae/huey-3.5.5-py3-none-any.whl", hash = "sha256:753d8b45b5a1c4051260a4083c2a69fd1ad67fa6828399a853e90a94e5a9fa7d", size = 138251, upload-time = "2026-12-11T03:58:27.618Z" },
+    { url = "https://files.pythonhosted.org/packages/64/dc/1a9fade153aee3db6d670be39b536427c628859f771bfdbed041434461f5/huey-3.6.0-py3-none-any.whl", hash = "sha256:85c3a0ca4d1db3844a72c6afa46ddf6c6d41f822d1627f349e4c1116dfb42247", size = 142701, upload-time = "2026-12-29T01:41:27.853Z" },
 ]
 
 [[package]]
@@ -861,11 +861,11 @@ wheels = [
 
 [[package]]
 name = "markdown"
-version = "3.11.4"
+version = "3.11.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz", hash = "sha256:c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead", size = 505340, upload-time = "2026-11-25T16:26:12.029Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5e/95/13b149762bf89b86124cb1938b248dcc7419b6bd0fedc4383704d61fac75/markdown-3.11.5.tar.gz", hash = "sha256:83f67474e06186dd2e60ff10c324dcdb90342479a83d9d16413b39ab3e4899d8", size = 515751, upload-time = "2026-12-25T01:29:02.324Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/61/54/188fcc228c71a4ae33244008af08c2e7b1945b657390f56d82dfbe4059f0/markdown-3.11.4-py3-none-any.whl", hash = "sha256:2e30b19cead1968f391206e184ca67dfe6805c2eb8f383fb07b4dc90f8288075", size = 119551, upload-time = "2026-11-25T16:26:10.692Z" },
+    { url = "https://files.pythonhosted.org/packages/90/c6/a60b9c563fac91489ec9c90b325ae2c375716dc84b84702bfad71c35d85a/markdown-3.11.5-py3-none-any.whl", hash = "sha256:4bf779938bcae68e41a4dafe94d1162e15ceb29ef2812d2507642c82bc608151", size = 123864, upload-time = "2026-12-25T01:29:01.239Z" },
 ]
 
 [[package]]
@@ -1479,11 +1479,11 @@ wheels = [
 
 [[package]]
 name = "sorl-thumbnail"
-version = "13.5.0"
+version = "13.5.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/71/20/bcc5ba053a9850f9fc2cbb8c7a07871a3c5b21a1310342b7669ba4280120/sorl_thumbnail-13.5.0.tar.gz", hash = "sha256:7cf37e66844922cf454d04640072740deac7ce4a98db5df62ecd5bc4d9c61937", size = 773962, upload-time = "2026-11-15T00:03:03.134Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ec/56/52db78597e85c168a29a382f156768f1d016f8777d6ba78525f1812e69f4/sorl_thumbnail-13.5.1.tar.gz", hash = "sha256:89fd9eac116172399cf92d4c2393ab1acd29452514840ef0844048e0557accea", size = 776460, upload-time = "2026-12-23T00:15:54.116Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cc/75/d519cd33ea7aa3bcc70d8cee8f3a9b1ade280d9366de2efa679b94ffd220/sorl_thumbnail-13.5.0-py3-none-any.whl", hash = "sha256:e8965d2f64bd1ee363951641b0fa2b0dd3535de380561171f8fe03c9ccc24b6a", size = 47472, upload-time = "2026-11-15T00:03:01.657Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/51/2b6432c7d52a2bd3bb3fcac8fd221cbec8f178346ae0a215e86d8669c9dd/sorl_thumbnail-13.5.1-py3-none-any.whl", hash = "sha256:654b36debfb142aeab8db8651780d1de473c353f0596f389fe9997ecf8f2d635", size = 48308, upload-time = "2026-12-23T00:15:52.989Z" },
 ]
 
 [[package]]
