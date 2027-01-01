@@ -1,6 +1,7 @@
 import hashlib
 
 import pytest
+from django.contrib.postgres.search import SearchQuery
 
 from peterbecom.chiveproxy import update_cards as update_cards_module
 from peterbecom.chiveproxy.models import Card, Picture
@@ -71,6 +72,13 @@ def test_update_cards_happy_path(mock_get_cards, mock_get_card, requestsmock):
     assert cards_created.count() == 2
     pictures_created = Picture.objects.all()
     assert pictures_created.count() == 2
+    # Pictures are bulk created, which doesn't trigger the post_save signal
+    assert (
+        pictures_created.filter(
+            caption_search_vector=SearchQuery("captions", config="english")
+        ).count()
+        == 2
+    )
 
     assert requestsmock.call_count == 2
     first, second = requestsmock.request_history
