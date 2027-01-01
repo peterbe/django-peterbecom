@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlparse
 import requests
 from django import forms, http
 from django.conf import settings
-from django.contrib.postgres.search import SearchHeadline
+from django.contrib.postgres.search import SearchHeadline, SearchQuery
 from django.db.models import Count, Min, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -53,10 +53,13 @@ def api_cards(request):
 
     search = request.GET.get("search")
     if search:
-        qs = qs.filter(text__search=search, data__has_key="img").annotate(
+        # The config has to match the one used to populate `text_search_vector`
+        search_query = SearchQuery(search, config="english")
+        qs = qs.filter(text_search_vector=search_query, data__has_key="img").annotate(
             text_headline=SearchHeadline(
                 "text",
-                search,
+                search_query,
+                config="english",
                 start_sel="<mark>",
                 stop_sel="</mark>",
             ),
@@ -141,8 +144,10 @@ def api_search_pictures(request):
     query = form.cleaned_data["query"]
     context["metadata"]["query"] = query
 
+    # The config has to match the one used to populate the search vector columns
+    search_query = SearchQuery(query, config="english")
     pictures = Picture.objects.order_by("-card__created", "order_index").filter(
-        Q(caption__search=query) | Q(transcript__isnull=False, transcript__search=query)
+        Q(caption_search_vector=search_query) | Q(transcript_search_vector=search_query)
     )
     t0 = time.time()
     context["metadata"]["count"] = pictures.count()
