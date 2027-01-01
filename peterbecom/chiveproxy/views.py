@@ -8,7 +8,6 @@ import requests
 from django import forms, http
 from django.conf import settings
 from django.contrib.postgres.search import SearchHeadline
-from django.db import transaction
 from django.db.models import Count, Min, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -214,37 +213,11 @@ def update_cards_without_pictures_periodically():
     update_cards_without_pictures()
 
 
-def _migrate_legacy_card(card: Card):
-    with transaction.atomic():
-        pictures = card.data.pop("pictures")
-        pictures_objs = []
-        for order_index, picture in enumerate(pictures):
-            pictures_objs.append(
-                Picture(
-                    card=card,
-                    img=picture["img"],
-                    gifsrc=picture.get("gifsrc") or None,
-                    mp4src=picture["mp4src"] or None,
-                    caption=picture["caption"],
-                    caption_html=picture["caption_html"],
-                    order_index=order_index,
-                )
-            )
-        Picture.objects.bulk_create(pictures_objs)
-        card.data = card.data
-        card.save()
-
-
 @cache_control(max_age=settings.DEBUG and 10 or 60 * 60 * 6, public=True)
 def api_card(request, pk):
     card = get_object_or_404(Card, pk=pk)
     if request.GET.get("url") and request.GET["url"] != card.url:
         return http.HttpResponseBadRequest("wrong URL")
-
-    # TEMPORARY CODE
-    if card.data.get("pictures"):
-        print("LEGACY!")
-        _migrate_legacy_card(card)
 
     pictures = []
     qs = Picture.objects.filter(card=card).order_by("order_index")

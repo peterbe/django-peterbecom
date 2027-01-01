@@ -2,6 +2,7 @@ import time
 from subprocess import TimeoutExpired
 
 from django.conf import settings
+from django.contrib.postgres.search import SearchVector
 from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
@@ -99,6 +100,14 @@ def update_cards(limit=None, debug=False, dry_run=False):
                                     )
                                 )
                             Picture.objects.bulk_create(pictures_objs)
+                            Picture.objects.filter(card=card_obj).update(
+                                caption_search_vector=SearchVector(
+                                    "caption", config="english"
+                                ),
+                                transcript_search_vector=SearchVector(
+                                    "transcript", config="english"
+                                ),
+                            )
                         preload_image_proxies_task(card_obj.id)
                     count_updated += 1
                 took_seconds = time.time() - t0
